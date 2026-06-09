@@ -1,0 +1,21 @@
+name: 31 - Java Setup
+# This workflow demonstrates setting up Java with Maven/Gradle.
+# Exam Tip: 'actions/setup-java' handles JDK installation and tool configuration.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  java-setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin' # Options: temurin, zulu, adopt, etc.
+          cache: 'maven' # Automatically caches ~/.m2/repository
+      
+      - name: check Java Version
+        run: java -version

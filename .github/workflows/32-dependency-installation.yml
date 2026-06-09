@@ -1,0 +1,24 @@
+name: 32 - Dependency Installation
+# This workflow explores different ways to install dependencies.
+# Exam Tip: Avoid using sudo for installation; runners already have necessary permissions.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      # For Node.js, 'npm ci' is preferred in CI for clean, reproducible installs
+      - name: Install Node dependencies
+        run: npm ci
+        
+      # For private registries, you must provide authentication
+      - name: Install with Private Registry
+        run: |
+          echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" > .npmrc
+          npm install
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

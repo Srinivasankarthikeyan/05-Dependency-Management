@@ -1,0 +1,25 @@
+name: 34 - Cache Restore Keys
+# This workflow explains how restore-keys work.
+# Exam Tip: restore-keys allow you to download an older cache if an exact match isn't found.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  restore-keys-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache with Restore Keys
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache
+          # Specific key
+          key: ${{ runner.os }}-v1-${{ github.sha }}
+          # Fallback keys (ordered by preference)
+          restore-keys: |
+            ${{ runner.os }}-v1-
+            ${{ runner.os }}-
+            
+      - run: mkdir -p ~/.cache && echo "cache data" > ~/.cache/data.txt

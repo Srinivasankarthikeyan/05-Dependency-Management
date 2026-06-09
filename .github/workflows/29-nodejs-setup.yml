@@ -1,0 +1,22 @@
+name: 29 - Node.js Setup
+# This workflow shows the standard way to set up Node.js.
+# Exam Tip: 'actions/setup-node' is the official action for Node.js.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  node-setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          # Specify a version or use a file like .nvmrc
+          node-version: '20'
+          # Built-in caching for npm/yarn/pnpm
+          cache: 'npm'
+      
+      - run: npm -version
+      - run: node -v
