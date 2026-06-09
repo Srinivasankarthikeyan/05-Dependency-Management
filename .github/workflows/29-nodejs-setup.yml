@@ -15,8 +15,8 @@ jobs:
         with:
           # Specify a version or use a file like .nvmrc
           node-version: '20'
-          # Built-in caching for npm/yarn/pnpm
-          cache: 'npm'
+          # Cache is intentionally omitted for this demo-only workflow.
+          # Enabling npm cache requires a lock file (package-lock.json/yarn.lock/etc.).
       
       - run: npm -version
       - run: node -v
