@@ -15,7 +15,7 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin' # Options: temurin, zulu, adopt, etc.
-          cache: 'maven' # Automatically caches ~/.m2/repository
+          # cache: 'maven' # Automatically caches ~/.m2/repository
       
       - name: check Java Version
         run: java -version
